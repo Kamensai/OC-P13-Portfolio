@@ -1,0 +1,40 @@
+@use "variables" as v;
+
+.home-hero {
+  position: relative;
+  width: 100%;
+  max-height: 962px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.home-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-hero__title {
+  position: absolute;
+  margin: 0;
+  font-family: v.$font-primary;
+  font-size: 96px;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 2px v.$color-white;
+}
+
+@media (max-width: v.$breakpoint-mobile) {
+  .home-hero {
+    height: 253px;
+  }
+
+  .home-hero__title {
+    font-size: 28px;
+    -webkit-text-stroke: 1px v.$color-white;
+  }
+}
