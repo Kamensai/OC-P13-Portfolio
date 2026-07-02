@@ -1,6 +1,8 @@
 @use "variables" as v;
 
-.single-photo {
+/* Info AND Image section */
+
+#primary.single-photo {
   padding: 40px 20px;
 }
 
@@ -49,6 +51,8 @@
   object-fit: cover;
   display: block;
 }
+
+/* Actions section */
 
 .single-photo__actions {
   min-height: 118px;
@@ -147,6 +151,26 @@
   opacity: 1;
 }
 
+/* Photo block section */
+
+.single-photo__related {
+  margin-top: 80px;
+}
+
+.single-photo__related-title {
+  font-family: v.$font-primary;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 48px;
+}
+
+.single-photo__related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
 @media (max-width: v.$breakpoint-mobile) {
   .single-photo__hero {
     flex-direction: column-reverse;
@@ -186,5 +210,19 @@
 
   .single-photo__navigation {
     display: none;
+  }
+
+  .single-photo__related {
+    margin-top: 40px;
+  }
+
+  .single-photo__related-title {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .single-photo__related-grid {
+    grid-template-columns: 1fr;
   }
 }

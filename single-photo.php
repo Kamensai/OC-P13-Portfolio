@@ -110,6 +110,57 @@
 
                 </section>
 
+                <!-- Related photos section -->
+
+
+                <?php
+                    if ( $categories && ! is_wp_error( $categories ) ) :
+
+                        $category_ids = wp_list_pluck( $categories, 'term_id' );
+
+                        $related_photos = new WP_Query(
+                            array(
+                                'post_type'      => 'photo',
+                                'posts_per_page' => 2,
+                                'post__not_in'   => array( $photo_id ),
+                                'orderby'        => 'date',
+                                'order'          => 'DESC',
+                                'tax_query'      => array(
+                                    array(
+                                        'taxonomy' => 'categorie',
+                                        'field'    => 'term_id',
+                                        'terms'    => $category_ids,
+                                    ),
+                                ),
+                            )
+                        );
+
+                        if ( $related_photos->have_posts() ) :
+                            ?> 
+
+                                <section class="single-photo__related">
+                                    <h2 class="single-photo__related-title">Vous aimerez aussi</h2>
+
+                                    <div class="single-photo__related-grid">
+                                        <?php
+                                        while ( $related_photos->have_posts() ) :
+                                            $related_photos->the_post();
+
+                                            get_template_part( 'template-parts/photo-block' );
+
+                                        endwhile;
+                                        ?>
+                                    </div>
+                                </section>
+
+                            <?php
+                        endif;
+
+                        wp_reset_postdata();
+
+                    endif;
+                ?>
+
             </article>
 
             <?php
