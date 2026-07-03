@@ -702,7 +702,7 @@ img {
 /* photo list */
 .photo-list {
   max-width: 1148px;
-  margin: 80px auto 0;
+  margin: 20px auto 0;
   padding: 40px 40px;
 }
 
@@ -763,6 +763,67 @@ img {
   }
   .photo-list__load-more {
     margin-top: 30px;
+  }
+}
+.photo-list__filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 36px;
+  max-width: 1148px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+.photo-list__filters-left {
+  display: flex;
+  gap: 36px;
+}
+.photo-list__select {
+  width: 260px;
+  height: 43px;
+  padding: 0 18px;
+  border: 1px solid #c4c4c4;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #313144;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.photo-list__select option {
+  text-transform: none;
+}
+.photo-list__select:hover {
+  border-color: #215aff;
+}
+.photo-list__select:focus {
+  outline: 2px solid #215aff;
+  outline-offset: 2px;
+}
+.photo-list__loading, .photo-list__empty {
+  grid-column: 1/-1;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  color: #313144;
+}
+
+@media screen and (max-width: 768px) {
+  .photo-list__filters {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+  .photo-list__filters-left {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .photo-list__select {
+    width: 270px;
   }
 }
 

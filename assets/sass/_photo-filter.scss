@@ -1,0 +1,76 @@
+@use "variables" as v;
+
+.photo-list {
+  &__filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 36px;
+    max-width: 1148px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+  }
+
+  &__filters-left {
+    display: flex;
+    gap: 36px;
+  }
+
+  &__select {
+    width: 260px;
+    height: 43px;
+    padding: 0 18px;
+    border: 1px solid v.$color-gray;
+    border-radius: 8px;
+    background-color: v.$color-white;
+    color: v.$color-secondary;
+    font-family: v.$font-secondary;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    option {
+      text-transform: none;
+    }
+  }
+
+  &__select:hover {
+    border-color: v.$color-blue;
+  }
+
+  &__select:focus {
+    outline: 2px solid v.$color-blue;
+    outline-offset: 2px;
+  }
+
+  &__loading,
+  &__empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-family: v.$font-secondary;
+    font-size: 14px;
+    color: v.$color-secondary;
+  }
+}
+
+@media screen and (max-width: v.$breakpoint-mobile) {
+  .photo-list {
+    &__filters {
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    &__filters-left {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &__select {
+      width: 270px;
+    }
+  }
+}

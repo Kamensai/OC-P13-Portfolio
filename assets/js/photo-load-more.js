@@ -1,8 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const button = document.querySelector(".js-load-more-photos");
+  const photoList = document.querySelector(".js-photo-list");
   const grid = document.querySelector(".js-photo-list-grid");
+  const filtersForm = document.querySelector(".js-photo-filters");
+  const button = document.querySelector(".js-load-more-photos");
 
-  if (!button || !grid) {
+  if (!photoList || !grid || !filtersForm || !button) {
     return;
   }
 
@@ -11,17 +13,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextPage = currentPage + 1;
     const maxPages = Number(button.dataset.maxPages);
 
-    const formData = new FormData();
+    if (nextPage > maxPages) {
+      button.style.display = "none";
+      return;
+    }
 
-    formData.append("action", button.dataset.action);
-    formData.append("nonce", button.dataset.nonce);
+    const formData = new FormData(filtersForm);
+
+    formData.append("action", photoList.dataset.action);
+    formData.append("nonce", photoList.dataset.nonce);
     formData.append("page", nextPage);
 
     button.disabled = true;
     button.textContent = "Chargement...";
 
     try {
-      const response = await fetch(button.dataset.ajaxUrl, {
+      const response = await fetch(photoList.dataset.ajaxUrl, {
         method: "POST",
         body: formData,
       });
@@ -29,15 +36,17 @@ document.addEventListener("DOMContentLoaded", () => {
       const result = await response.json();
 
       if (!result.success) {
-        button.remove();
+        button.style.display = "none";
         return;
       }
 
       grid.insertAdjacentHTML("beforeend", result.data.html);
-      button.dataset.page = nextPage;
 
-      if (nextPage >= maxPages) {
-        button.remove();
+      button.dataset.page = nextPage;
+      button.dataset.maxPages = result.data.maxNumPages;
+
+      if (nextPage >= Number(result.data.maxNumPages)) {
+        button.style.display = "none";
         return;
       }
 
@@ -46,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
       button.disabled = false;
       button.textContent = "Charger plus";
-      console.error("Erreur Ajax :", error);
+      console.error("Erreur Ajax charger plus :", error);
     }
   });
 });
