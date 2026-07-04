@@ -1,0 +1,108 @@
+@use "variables" as v;
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(v.$color-black, 0.8);
+  color: v.$color-white;
+
+  &.is-open {
+    display: flex;
+  }
+
+  &__close {
+    position: absolute;
+    top: 40px;
+    right: 56px;
+    border: 0;
+    background: transparent;
+    color: v.$color-white;
+    font-size: 42px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  &__content {
+    width: min(70vw, 900px);
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+  }
+
+  &__infos {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 16px;
+    font-family: v.$font-primary;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+
+  &__reference,
+  &__category {
+    margin: 0;
+  }
+
+  &__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: v.$color-white;
+    font-family: v.$font-primary;
+    font-size: 12px;
+    cursor: pointer;
+
+    &--prev {
+      left: 40px;
+    }
+
+    &--next {
+      right: 40px;
+    }
+  }
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+@media screen and (max-width: v.$breakpoint-mobile) {
+  .lightbox {
+    &__content {
+      width: 85vw;
+    }
+
+    &__close {
+      top: 24px;
+      right: 24px;
+    }
+
+    &__nav {
+      top: auto;
+      bottom: 40px;
+
+      &--prev {
+        left: 24px;
+      }
+
+      &--next {
+        right: 24px;
+      }
+    }
+
+    &__infos {
+      font-size: 12px;
+    }
+  }
+}

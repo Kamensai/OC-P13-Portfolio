@@ -15,6 +15,7 @@
 
 <?php get_template_part('template-parts/modal-contact'); ?>
 
+<?php get_template_part('template-parts/lightbox'); ?>
 
 <?php wp_footer(); ?>
 

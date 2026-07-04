@@ -7,6 +7,12 @@ $category_name = '';
 if ( $categories && ! is_wp_error( $categories ) ) {
     $category_name = $categories[0]->name;
 }
+
+$full_image_url = '';
+
+if ( has_post_thumbnail() ) {
+    $full_image_url = wp_get_attachment_image_url( get_post_thumbnail_id( $photo_id ), 'full' );
+}
 ?>
 
 <article class="photo-block">
@@ -28,7 +34,13 @@ if ( $categories && ! is_wp_error( $categories ) ) {
                 <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/icon_eye.svg' ); ?>" alt="">
             </a>
 
-            <button class="photo-block__fullscreen" type="button" aria-label="Afficher en plein écran">
+            <button 
+                class="photo-block__fullscreen js-lightbox-open" 
+                type="button" aria-label="Afficher en plein écran"
+                data-full="<?php echo esc_url( $full_image_url ); ?>"
+                data-reference="<?php echo esc_attr( get_the_title() ); ?>"
+                data-category="<?php echo esc_attr( $category_name ); ?>"
+                >
                 <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/icon_fullscreen.svg' ); ?>" alt="">
             </button>
 

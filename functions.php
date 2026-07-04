@@ -38,6 +38,14 @@ function mota_theme() {
         true
     );
 
+    wp_enqueue_script(
+        'mota-lightbox',
+        get_stylesheet_directory_uri() . '/assets/js/lightbox.js',
+        array(),
+        filemtime(get_stylesheet_directory() . '/assets/js/lightbox.js'),
+        true
+    );
+
 }
 
 add_action('wp_enqueue_scripts', 'mota_theme');
