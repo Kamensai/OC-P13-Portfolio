@@ -1,9 +1,9 @@
 <?php
 
-function mota_enqueue_photo_scripts() {
+function sai_enqueue_photo_scripts() {
     if ( is_front_page() ) {
         wp_enqueue_script(
-            'mota-photo-filters',
+            'sai-photo-filters',
             get_template_directory_uri() . '/assets/js/photo-filter.js',
             array(),
             filemtime( get_template_directory() . '/assets/js/photo-filter.js' ),
@@ -11,7 +11,7 @@ function mota_enqueue_photo_scripts() {
         );
 
         wp_enqueue_script(
-            'mota-photo-load-more',
+            'sai-photo-load-more',
             get_template_directory_uri() . '/assets/js/photo-load-more.js',
             array(),
             filemtime( get_template_directory() . '/assets/js/photo-load-more.js' ),
@@ -19,9 +19,9 @@ function mota_enqueue_photo_scripts() {
         );
     }
 }
-add_action( 'wp_enqueue_scripts', 'mota_enqueue_photo_scripts' );
+add_action( 'wp_enqueue_scripts', 'sai_enqueue_photo_scripts' );
 
-function mota_get_photo_query_args( $page, $category, $format, $order ) {
+function sai_get_photo_query_args( $page, $category, $format, $order ) {
     $query_args = array(
         'post_type'      => 'photo',
         'posts_per_page' => 8,
@@ -56,8 +56,8 @@ function mota_get_photo_query_args( $page, $category, $format, $order ) {
     return $query_args;
 }
 
-function mota_ajax_photos() {
-    check_ajax_referer( 'mota_photos_nonce', 'nonce' );
+function sai_ajax_photos() {
+    check_ajax_referer( 'sai_photos_nonce', 'nonce' );
 
     $page     = isset( $_POST['page'] ) ? absint( $_POST['page'] ) : 1;
     $category = isset( $_POST['category'] ) ? absint( $_POST['category'] ) : 0;
@@ -69,7 +69,7 @@ function mota_ajax_photos() {
     }
 
     $photos_query = new WP_Query(
-        mota_get_photo_query_args( $page, $category, $format, $order )
+        sai_get_photo_query_args( $page, $category, $format, $order )
     );
 
     ob_start();
@@ -93,5 +93,5 @@ function mota_ajax_photos() {
     );
 }
 
-add_action( 'wp_ajax_mota_ajax_photos', 'mota_ajax_photos' );
-add_action( 'wp_ajax_nopriv_mota_ajax_photos', 'mota_ajax_photos' );
+add_action( 'wp_ajax_sai_ajax_photos', 'sai_ajax_photos' );
+add_action( 'wp_ajax_nopriv_sai_ajax_photos', 'sai_ajax_photos' );

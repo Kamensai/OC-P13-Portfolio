@@ -38,7 +38,7 @@ if ( has_post_thumbnail() ) {
                 class="photo-block__fullscreen js-lightbox-open" 
                 type="button" aria-label="Afficher en plein écran"
                 data-full="<?php echo esc_url( $full_image_url ); ?>"
-                data-reference="<?php echo esc_attr( get_the_title() ); ?>"
+                data-title="<?php echo esc_attr( get_the_title() ); ?>"
                 data-category="<?php echo esc_attr( $category_name ); ?>"
                 >
                 <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/icon_fullscreen.svg' ); ?>" alt="">

@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const lightbox = document.querySelector(".js-lightbox");
   const image = document.querySelector(".js-lightbox-image");
-  const reference = document.querySelector(".js-lightbox-reference");
+  const title = document.querySelector(".js-lightbox-title");
   const category = document.querySelector(".js-lightbox-category");
   const closeButton = document.querySelector(".js-lightbox-close");
   const prevButton = document.querySelector(".js-lightbox-prev");
@@ -24,9 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
     currentIndex = index;
 
     image.src = photo.dataset.full;
-    image.alt = photo.dataset.reference || "Photo en plein écran";
+    image.alt = photo.dataset.title || "Photo en plein écran";
 
-    reference.textContent = photo.dataset.reference || "";
+    title.textContent = photo.dataset.title || "";
     category.textContent = photo.dataset.category || "";
 
     lightbox.classList.add("is-open");

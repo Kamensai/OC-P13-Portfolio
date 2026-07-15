@@ -11,7 +11,7 @@
         <img class="lightbox__image js-lightbox-image" src="" alt="">
 
         <div class="lightbox__infos">
-            <p class="lightbox__reference js-lightbox-reference"></p>
+            <p class="lightbox__title js-lightbox-title"></p>
             <p class="lightbox__category js-lightbox-category"></p>
         </div>
     </div>

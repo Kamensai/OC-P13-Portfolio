@@ -1,5 +1,5 @@
 {
-  "name": "mota-theme",
+  "name": "sai-theme",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -10,15 +10,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Kamensai/OC-P11-Photographe.git"
+    "url": "git+https://github.com/Kamensai/OC-P13-Portfolio.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/Kamensai/OC-P11-Photographe/issues"
+    "url": "https://github.com/Kamensai/OC-P13-Portfolio/issues"
   },
-  "homepage": "https://github.com/Kamensai/OC-P11-Photographe#readme",
+  "homepage": "https://github.com/Kamensai/OC-P13-Portfolio#readme",
   "devDependencies": {
     "sass": "^1.101.0"
   }

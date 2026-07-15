@@ -29,8 +29,8 @@ $photos_query = new WP_Query(
 
 <section
     class="photo-list js-photo-list"
-    data-action="mota_ajax_photos"
-    data-nonce="<?php echo esc_attr( wp_create_nonce( 'mota_photos_nonce' ) ); ?>"
+    data-action="sai_ajax_photos"
+    data-nonce="<?php echo esc_attr( wp_create_nonce( 'sai_photos_nonce' ) ); ?>"
     data-ajax-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>"
 >
     <form class="photo-list__filters js-photo-filters">
