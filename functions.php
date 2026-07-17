@@ -1,6 +1,6 @@
 <?php
 
-include_once get_template_directory() . '/includes/ajax.php';
+include_once get_template_directory() . '/includes/ajax_projet.php';
 
 function sai_theme_setup() {
     add_theme_support('title-tag');

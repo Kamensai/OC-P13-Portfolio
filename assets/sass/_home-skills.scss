@@ -1,0 +1,136 @@
+@use "variables" as v;
+
+.home-skills {
+  width: 100%;
+  padding-bottom: 80px;
+  color: v.$color-black;
+  font-family: v.$font-primary;
+  max-width: 1148px;
+  margin: 0 auto;
+  padding: 0 40px 40px 40px;
+
+  &__container {
+    width: 100%;
+    margin: 0;
+  }
+
+  &__title {
+    margin: 0 0 40px;
+  }
+
+  &__introduction {
+    max-width: 520px;
+    margin: 0;
+    color: rgba(v.$color-white, 0.72);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(110px, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  &__icon-wrapper {
+    display: flex;
+    width: 116px;
+    height: 116px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid v.$color-white;
+    border-radius: 50%;
+    background-color: v.$color-white;
+    transition:
+      border-color 200ms ease,
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  &__icon {
+    display: block;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+
+  &__name {
+    color: v.$color-black;
+    font-family: v.$font-primary;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  &__item:hover &__icon-wrapper {
+    border-color: v.$color-primary;
+    box-shadow: 0 10px 30px rgba(v.$color-primary, 0.25);
+    transform: translateY(-8px);
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .home-skills {
+    &__list {
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+    }
+  }
+}
+
+@media screen and (max-width: v.$breakpoint-mobile) {
+  .home-skills {
+    padding: 0 20px 40px 20px;
+
+    &__header {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 45px;
+    }
+
+    &__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 20px;
+    }
+
+    &__icon-wrapper {
+      width: 100px;
+      height: 100px;
+    }
+
+    &__icon {
+      width: 56px;
+      height: 56px;
+    }
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .home-skills {
+    &__list {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-skills {
+    &__icon-wrapper {
+      transition: none;
+    }
+
+    &__item:hover &__icon-wrapper {
+      transform: none;
+    }
+  }
+}

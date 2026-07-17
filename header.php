@@ -15,11 +15,8 @@
     <div class="site-header__inner">
 
         <a class="site-header__logo" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Retour à l’accueil">
-            <img
-                src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/logo-nathalie-mota.svg'); ?>"
-                alt="Nathalie Mota"
-                class="site-header__logo-img"
-            >
+            <span class="site-header__logo-firstname">Saisana</span>
+            <span class="site-header__logo-lastname">Khamvongsa</span>
         </a>
 
         <button class="site-header__burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-header-menu">

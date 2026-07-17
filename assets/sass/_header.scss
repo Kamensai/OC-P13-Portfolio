@@ -18,15 +18,38 @@
   justify-content: space-between;
 }
 
-.site-header__logo {
-  display: inline-flex;
-  align-items: center;
-}
+.site-header {
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
 
-.site-header__logo-img {
-  display: block;
-  width: 216px;
-  height: auto;
+    color: v.$color-primary;
+    font-family: "Space Mono", monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.35rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    transition: opacity 200ms ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 5px;
+    }
+  }
+
+  &__logo-firstname,
+  &__logo-lastname {
+    display: inline-block;
+  }
 }
 
 .site-header__nav {
@@ -98,8 +121,16 @@
     padding: 0 24px;
   }
 
-  .site-header__logo-img {
-    width: 150px;
+  .site-header {
+    &__logo {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+
+      font-size: 0.75rem;
+      letter-spacing: 0.2rem;
+      line-height: 1.2;
+    }
   }
 
   .site-header__burger {

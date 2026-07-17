@@ -18,6 +18,12 @@ body {
   color: v.$color-black;
 }
 
+.site-main {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
 body.modal-open {
   overflow: hidden;
 }
