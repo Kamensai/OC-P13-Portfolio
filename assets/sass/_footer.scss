@@ -2,36 +2,98 @@
 
 .site-footer {
   flex-shrink: 0;
+  width: 100%;
+  padding: 24px 20px;
   background-color: v.$color-white;
-  border-top: 1px solid #000;
-  padding: 20px;
-}
+  border-top: 1px solid rgba(v.$color-black, 0.35);
 
-.site-footer__menu {
-  display: flex;
-  justify-content: center;
-  gap: 80px;
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
 
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
 
-.site-footer__menu a {
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
+  &__nav {
+    width: 100%;
+  }
 
-.site-footer__menu a:hover,
-.site-footer__menu a:focus {
-  color: v.$color-primary;
+  &__menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px 56px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: inline-block;
+
+      color: v.$color-black;
+      font-family: v.$font-primary;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 1px;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      transition: color 200ms ease;
+
+      &:hover {
+        color: v.$color-primary;
+      }
+
+      &:focus-visible {
+        color: v.$color-primary;
+        outline: 2px solid v.$color-primary;
+        outline-offset: 4px;
+      }
+    }
+
+    .current-menu-item > a,
+    .current_page_item > a {
+      color: v.$color-primary;
+    }
+  }
+
+  &__copyright {
+    margin: 0;
+
+    color: rgba(v.$color-black, 0.65);
+    font-family: v.$font-primary;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.7px;
+    text-align: center;
+  }
 }
 
 @media screen and (max-width: v.$breakpoint-mobile) {
-  .site-footer__menu {
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
+  .site-footer {
+    padding: 24px 16px;
+
+    &__container {
+      gap: 18px;
+    }
+
+    &__menu {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    &__copyright {
+      max-width: 280px;
+      font-size: 11px;
+    }
   }
 }

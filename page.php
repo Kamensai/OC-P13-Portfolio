@@ -1,28 +1,41 @@
 <?php get_header(); ?>
 
-<main id="primary">
+<main id="primary" class="page-content">
 
-    <?php
-    if ( have_posts() ) :
+    <div class="page-content__container">
 
-        while ( have_posts() ) :
-            the_post();
-            ?>
+        <?php
+        if ( have_posts() ) :
 
-            <article id="post-<?php the_ID(); ?>">
+            while ( have_posts() ) :
+                the_post();
+                ?>
 
-                <h1><?php the_title(); ?></h1>
+                <article
+                    id="post-<?php the_ID(); ?>"
+                    <?php post_class( 'page-content__article' ); ?>
+                >
 
-                <?php the_content(); ?>
+                    <header class="page-content__header">
+                        <h1 class="page-content__title">
+                            <?php the_title(); ?>
+                        </h1>
+                    </header>
 
-            </article>
+                    <div class="page-content__body">
+                        <?php the_content(); ?>
+                    </div>
 
-            <?php
+                </article>
 
-        endwhile;
+                <?php
 
-    endif;
-    ?>
+            endwhile;
+
+        endif;
+        ?>
+
+    </div>
 
 </main>
 
